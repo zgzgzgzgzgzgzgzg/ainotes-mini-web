@@ -1,5 +1,5 @@
-/* Network-first Service Worker for HTTPS web/PWA shell (never caches /api/ or cross-origin requests) */
-const CACHE_NAME = 'ainotes-mini-shell-v1'
+/* Network-first Service Worker for HTTPS web/PWA shell (never caches /api/ or cross-origin requests; prunes old hashed JS) */
+const CACHE_NAME = 'ainotes-mini-shell-v2'
 
 self.addEventListener('install', () => {
   self.skipWaiting()
@@ -13,6 +13,18 @@ self.addEventListener('activate', (event) => {
   )
 })
 
+function pruneOldAssets(cache, currentUrl) {
+  if (!/\/assets\/index-[^/]+\.js$/i.test(new URL(currentUrl).pathname)) return
+  cache.keys().then((reqs) => {
+    for (let i = 0; i < reqs.length; i++) {
+      const r = reqs[i]
+      if (r.url !== currentUrl && /\/assets\/index-[^/]+\.js$/i.test(new URL(r.url).pathname)) {
+        cache.delete(r).catch(() => {})
+      }
+    }
+  }).catch(() => {})
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request
   if (req.method !== 'GET') return
@@ -25,7 +37,9 @@ self.addEventListener('fetch', (event) => {
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone()
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {})
+          caches.open(CACHE_NAME).then((c) => {
+            c.put(req, copy).then(() => pruneOldAssets(c, req.url)).catch(() => {})
+          }).catch(() => {})
         }
         return res
       })
