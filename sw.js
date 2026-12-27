@@ -1,5 +1,5 @@
 /* Network-first Service Worker for HTTPS web/PWA shell (never caches /api/ or cross-origin requests; prunes old hashed JS) */
-const CACHE_NAME = 'ainotes-mini-shell-v2'
+const CACHE_NAME = 'ainotes-mini-shell-v3'
 
 self.addEventListener('install', () => {
   self.skipWaiting()
