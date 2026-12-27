@@ -1,15 +1,15 @@
 {
-  "webVersion": "0.6.2",
-  "webBuild": "index-Bn0i8OTR.js",
+  "webVersion": "0.6.3",
+  "webBuild": "index-rVogSaHf.js",
   "files": [
     "index.html",
-    "assets/index-Bn0i8OTR.js"
+    "assets/index-rVogSaHf.js"
   ],
   "apkVersionCode": 56,
   "apkVersionName": "0.6.1",
   "apkFile": "latest.apk",
   "apkSize": 175027,
   "apkSha256": "3f2bc410550bcf65f41699584d8be9bc2a57b9f2d2f19ec7ad1ddef09023dfbc",
-  "notes": "修复换传截图覆盖旧城市 + 小红书白屏空页检测与拟人停顿 + 放宽英文前缀匹配",
-  "updatedAt": "2026-12-27T18:48:06.299Z"
+  "notes": "全链路审计修复：搜图防误杀/缓存防死锁/必应补图/视觉超时与校验/Flow防串图/拼图保底5张/OTA防死循环",
+  "updatedAt": "2026-12-27T19:25:59.836Z"
 }

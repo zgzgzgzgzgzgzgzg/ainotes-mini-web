@@ -1,5 +1,5 @@
 /* Network-first Service Worker for HTTPS web/PWA shell (never caches /api/ or cross-origin requests; prunes old hashed JS) */
-const CACHE_NAME = 'ainotes-mini-shell-v4'
+const CACHE_NAME = 'ainotes-mini-shell-v5'
 
 self.addEventListener('install', () => {
   self.skipWaiting()
@@ -31,6 +31,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url)
   if (url.origin !== self.location.origin) return
   if (url.pathname.includes('/api/')) return
+  if (/\/version\.json$/i.test(url.pathname) || /\.apk$/i.test(url.pathname)) return
 
   event.respondWith(
     fetch(req)
@@ -43,6 +44,6 @@ self.addEventListener('fetch', (event) => {
         }
         return res
       })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+      .catch(() => caches.match(req).then((hit) => hit || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
   )
 })
